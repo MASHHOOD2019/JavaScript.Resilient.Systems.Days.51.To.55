@@ -9,6 +9,12 @@ loses its uplink for an hour and a naive sender either drops telemetry or
 floods the server on reconnect. The outbox pattern stores first, sends
 second, and deletes only on acknowledgement.
 
+Research basis: the transactional outbox pattern - store the message
+first, relay it second, and treat delivery as at-least-once so the
+receiver must deduplicate by idempotency key. Sources:
+https://microservices.io/patterns/data/transactional-outbox.html
+and https://encore.dev/articles/transactional-outbox-pattern
+
 Design: idempotency-key deduplication retained after acknowledgement and
 across snapshot restore, FIFO ordering per device so one poison message
 blocks only its own device, full-jitter exponential backoff with injected
