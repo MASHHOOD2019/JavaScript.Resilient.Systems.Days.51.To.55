@@ -33,6 +33,45 @@ node --test
 
 ![Day 51 actual test output](docs/screenshots/day-51-output.svg)
 
+## Day 53: Priority Task Pool (JavaScript)
+
+[`day-53-priority-task-pool/`](day-53-priority-task-pool/) - a plant
+dashboard polling fifty gateways with `Promise.all` opens fifty
+requests at once, and a plain FIFO queue makes an alarm poll wait
+behind routine trend polls. This pool bounds concurrency, runs urgent
+work first, and still guarantees routine work is not starved forever.
+
+Research basis: production async schedulers combine a concurrency cap
+with per-attempt timeouts and cooperative cancellation through
+AbortSignal, because a promise cannot be stopped from outside - the
+work must receive the signal. Priority scheduling without aging
+starves low-priority work under sustained load, so effective priority
+must grow with waiting time. Sources:
+https://frontendcasebook.com/guides/coding/concurrency-limit/ and
+https://zudojs.oyinlola.site/learn/js-concurrency
+
+Design: each dispatch picks the queued task with the highest effective
+priority (base priority plus aging steps from an injectable clock, so
+tests are deterministic), ties breaking FIFO. Per-task timeout and
+external AbortSignal both abort the task's signal, reject it and free
+the slot immediately; a task that ignores its signal is abandoned and
+its late settlement ignored, never double-counted. Queued tasks
+cancelled by a shared signal never start. Queue capacity is a hard
+bound with explicit backpressure rejection, duplicate IDs are rejected
+while queued or running, every task settles individually, and stats
+plus an idle() drain promise make the pool observable.
+
+Tests: 15/15 node:test cases pass, including cap tracking, aging
+anti-starvation with an aging-disabled control, and timeout freeing a
+slot from a hung task.
+
+```bash
+cd day-53-priority-task-pool
+node --test pool.test.mjs
+```
+
+![Day 53 actual test output](docs/screenshots/day-53-output.svg)
+
 ## Contributors
 
 - **Mashhood Ali** ([@MASHHOOD2019](https://github.com/MASHHOOD2019)) - author and maintainer.
