@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="500" viewBox="0 0 980 500"><rect width="980" height="500" rx="10" fill="#0b1020"/><circle cx="22" cy="20" r="6" fill="#ff5f57"/><circle cx="44" cy="20" r="6" fill="#febc2e"/><circle cx="66" cy="20" r="6" fill="#28c840"/><text x="88" y="25" fill="#8b9bb4" font-family="monospace" font-size="13">Day 55 - JavaScript.Resilient.Systems.Days.51.To.55 - actual test output</text><text x="18" y="58" fill="#d6deeb" font-family="monospace" font-size="13">✔ closed breaker passes calls through and returns values (3.295597ms)</text>
+<text x="18" y="77" fill="#d6deeb" font-family="monospace" font-size="13">✔ failures below minimumCalls do not trip the breaker (1.056986ms)</text>
+<text x="18" y="96" fill="#d6deeb" font-family="monospace" font-size="13">✔ failure ratio at threshold over the window opens the breaker (0.678708ms)</text>
+<text x="18" y="115" fill="#d6deeb" font-family="monospace" font-size="13">✔ open breaker fails fast without invoking the function (1.194793ms)</text>
+<text x="18" y="134" fill="#d6deeb" font-family="monospace" font-size="13">✔ rolling window forgets old failures as successes arrive (0.708142ms)</text>
+<text x="18" y="153" fill="#d6deeb" font-family="monospace" font-size="13">✔ slow calls trip the breaker via slow ratio (0.469614ms)</text>
+<text x="18" y="172" fill="#d6deeb" font-family="monospace" font-size="13">✔ fast successes do not count as slow (0.296365ms)</text>
+<text x="18" y="191" fill="#d6deeb" font-family="monospace" font-size="13">✔ after cooldown, successful probes close the breaker (0.693121ms)</text>
+<text x="18" y="210" fill="#d6deeb" font-family="monospace" font-size="13">✔ a failing probe re-opens and restarts the cooldown (0.648142ms)</text>
+<text x="18" y="229" fill="#d6deeb" font-family="monospace" font-size="13">✔ half-open probe limit rejects extra concurrent probes (2.199121ms)</text>
+<text x="18" y="248" fill="#d6deeb" font-family="monospace" font-size="13">✔ bulkhead rejects calls beyond the concurrency limit (1.702635ms)</text>
+<text x="18" y="267" fill="#d6deeb" font-family="monospace" font-size="13">✔ fallback value is returned on failure and while open (0.33358ms)</text>
+<text x="18" y="286" fill="#d6deeb" font-family="monospace" font-size="13">✔ fallback function receives the error; per-call override wins (0.337156ms)</text>
+<text x="18" y="305" fill="#d6deeb" font-family="monospace" font-size="13">✔ metrics snapshot reports totals and is frozen (0.2733ms)</text>
+<text x="18" y="324" fill="#d6deeb" font-family="monospace" font-size="13">✔ invalid configuration is rejected (0.454412ms)</text>
+<text x="18" y="343" fill="#d6deeb" font-family="monospace" font-size="13">✔ reset closes the breaker and clears metrics (0.390466ms)</text>
+<text x="18" y="362" fill="#d6deeb" font-family="monospace" font-size="13">ℹ tests 16</text>
+<text x="18" y="381" fill="#d6deeb" font-family="monospace" font-size="13">ℹ suites 0</text>
+<text x="18" y="400" fill="#d6deeb" font-family="monospace" font-size="13">ℹ pass 16</text>
+<text x="18" y="419" fill="#d6deeb" font-family="monospace" font-size="13">ℹ fail 0</text>
+<text x="18" y="438" fill="#d6deeb" font-family="monospace" font-size="13">ℹ cancelled 0</text>
+<text x="18" y="457" fill="#d6deeb" font-family="monospace" font-size="13">ℹ skipped 0</text>
+<text x="18" y="476" fill="#d6deeb" font-family="monospace" font-size="13">ℹ todo 0</text>
+<text x="18" y="495" fill="#d6deeb" font-family="monospace" font-size="13">ℹ duration_ms 248.825835</text></svg>

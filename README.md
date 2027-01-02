@@ -72,6 +72,22 @@ node --test pool.test.mjs
 
 ![Day 53 actual test output](docs/screenshots/day-53-output.svg)
 
+## Day 55: Circuit Breaker with Bulkhead and Fallback (JavaScript)
+
+[`day-55-circuit-breaker/`](day-55-circuit-breaker/) - A dependency-free circuit breaker in `breaker.mjs`: closed, open and half-open states, failure ratio and slow-call ratio over a rolling count window, a bounded half-open probe limit, a bulkhead concurrency limit, value or function fallbacks, a frozen metrics snapshot, and an injectable clock so every transition is testable without timers.
+
+Research basis: Microsoft's Azure guidance describes the circuit breaker as preventing continuous requests to a malfunctioning or unavailable dependency, which protects the dependency from overload and lets the caller degrade gracefully instead of waiting on timeouts (https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/design-patterns). Resilience4j documents the same three-state machine with a sliding window, opening when the failure rate or the slow-call rate reaches a configured threshold, only calculating rates after a minimum number of calls, rejecting calls while open, and permitting a configurable number of probe calls in half-open state to decide whether to close or re-open (https://resilience4j.readme.io/v1.0.0/docs/circuitbreaker). This implementation follows that model directly, including the minimum-calls guard and separate slow-call tracking.
+
+Design: Outcomes land in a rolling window capped at `windowSize`, and the breaker opens only once `minimumCalls` outcomes exist and either the failure ratio or the slow ratio reaches its threshold, so a single early failure cannot trip it and old failures age out as successes arrive. While open, calls fail fast with `CircuitOpenError` and never invoke the downstream function; after `openDurationMs` the next call moves the breaker to half-open, where at most `halfOpenProbes` probes run, a failing probe re-opens and restarts the cooldown, and enough successful probes close the breaker with a cleared window. A bulkhead caps concurrent in-flight calls with `BulkheadRejectedError`, fallbacks can be a fixed value, a function of the error, or a per-call override, and `metrics()` returns a frozen snapshot of totals, rejections, window ratios and state. All time reads go through the injectable `now` clock, which the tests drive manually.
+
+Tests: 16/16 passing with `node --test`, covering pass-through, the minimum-calls guard, tripping exactly at the failure ratio, fail-fast while open, window rollover, slow-call tripping, cooldown and probe recovery, probe failure re-opening, the half-open probe limit, bulkhead rejection, both fallback forms, the frozen metrics snapshot, configuration validation, and reset.
+
+```bash
+node --test day-55-circuit-breaker/breaker.test.mjs
+```
+
+![Day 55 actual test output](docs/screenshots/day-55-output.svg)
+
 ## Contributors
 
 - **Mashhood Ali** ([@MASHHOOD2019](https://github.com/MASHHOOD2019)) - author and maintainer.
